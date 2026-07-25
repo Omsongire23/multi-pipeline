@@ -1,7 +1,8 @@
 pipeline {
     agent any
     parameters {
-        choice(name: 'ENVIRONMENT', choices: ['staging', 'production'], description: 'Target')
+        choice(
+            name: 'ENVIRONMENT', choices: ['staging', 'production'], description: 'Target Environment')
     }
     stages {
         stage('Build') {
@@ -21,8 +22,23 @@ pipeline {
                         sh 'echo Integration tests'
                     }
                 }
+
+            }
+        }
+        stage('Approve') {
+            when {
+                expression {
+                    params.ENVIRONMENT == 'production'
+                }
+            }
+            steps {
+                input message: 'Deploy to production?'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                sh "echo Deploying to ${params.ENVIRONMENT}"
             }
         }
     }
 }
-
