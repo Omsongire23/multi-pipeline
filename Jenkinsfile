@@ -6,7 +6,7 @@ pipeline {
     }
 
     environment {
-        APP_NAME == 'demo-app'
+        APP_NAME = 'demo-app'
     }
 
     stages {
