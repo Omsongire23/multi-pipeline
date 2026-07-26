@@ -1,44 +1,27 @@
 pipeline {
     agent any
-    parameters {
-        choice(
-            name: 'ENVIRONMENT', choices: ['staging', 'production'], description: 'Target Environment')
-    }
     stages {
-        stage('Build') {
+        stage('Preparation') {
             steps {
-                echo 'Building'
+                echo 'Preparing the workspace...'
             }
         }
-        stage('Tests') {
-            parallel {
-                stage('Unit') {
-                    steps {
-                        sh 'echo Unit tests'
-                    }
-                }
-                stage('Integration') {
-                    steps {
-                        sh 'echo Integration tests'
-                    }
-                }
+        stage('Verification') {
+            steps {
+                echo 'Running basic verification...'
+            }
+        }
 
-            }
+    }
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
         }
-        stage('Approve') {
-            when {
-                expression {
-                    params.ENVIRONMENT == 'production'
-                }
-            }
-            steps {
-                input message: 'Deploy to production?'
-            }
+        failure {
+            echo 'Pipeline execution failed.'
         }
-        stage('Deploy') {
-            steps {
-                sh "echo Deploying to ${params.ENVIRONMENT}"
-            }
+        always {
+            echo 'Cleaning up after execution.'
         }
     }
 }
