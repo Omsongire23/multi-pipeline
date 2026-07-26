@@ -2,6 +2,7 @@ pipeline {
     agent any
 
     stages {
+
         stage('Preparation') {
             steps {
                 echo 'Preparing the workspace...'
@@ -32,3 +33,4 @@ pipeline {
 
     }
 }
+
